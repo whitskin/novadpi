@@ -19,6 +19,9 @@ Uygulama tarayıcı kullanmaz: arayüz, uygulamanın kendi WebView2 penceresinde
 - **Tüm profilleri test et:** Her hazır profili tek tek dener, kaç hedefin açıldığını gösterir.
 - **Motor sağlığı:** Motor sessizce kapanırsa son çıktıları günlüğe yazar; seçili ayar motoru düşürürse otomatik basit modla yeniden dener.
 - **Otomatik yeniden bağlanma:** Motor beklenmedik şekilde kapanırsa (ayarlanabilir) yeniden başlatılır.
+- **Tek tıkla düzelt:** Önce mevcut ayarı denenir; açılmazsa otomatik tarama ile en uygun ayar bulunur.
+- **Sistem tepsisi:** Pencere kapalıyken bile tepsi simgesinden Bağlan/Kes, Pencereyi aç ve Kapat.
+- **Ağ değişimi takibi:** Wi-Fi/ağ geçidi değişirse bağlantı otomatik tazelenir.
 
 ### DNS
 
@@ -40,7 +43,8 @@ Uygulama tarayıcı kullanmaz: arayüz, uygulamanın kendi WebView2 penceresinde
 ### Otomasyon ve kişisel ayarlar
 
 - **Profiller:** DPI + DNS ayarlarınızı isimle kaydedin, yükleyin veya silin.
-- **Ayarları paylaş:** JSON olarak kopyalayın, başka bir bilgisayara yapıştırarak içe aktarın.
+- **Ayarları paylaş:** JSON olarak kopyalayın, başka bir bilgisayara yapıştırarak içe aktarın veya dosyaya kaydedip dosyadan yükleyin.
+- **Taşınabilir mod:** Exe'nin yanına `portable.txt` koyun; tüm veriler (ayarlar, motor, WebView2) exe klasöründe tutulur.
 - **Windows ile başlat** ve **açılınca otomatik bağlan**.
 - **Pencereyi kapatınca arka planda çalış:** Pencere kapanır, koruma sürer.
 - **Güncelleme denetimi:** GitHub Releases üzerinden SHA-256 doğrulamasıyla güvenli otomatik güncelleme. Güncelleme notları uygulama içindeki pencerede gösterilir.
@@ -48,7 +52,8 @@ Uygulama tarayıcı kullanmaz: arayüz, uygulamanın kendi WebView2 penceresinde
 ### Arayüz
 
 - **Tema:** Açık / Koyu / Otomatik (sistem).
-- **Dil:** Türkçe, English, Deutsch veya sistem dili.
+- **Dil:** Türkçe, English, Deutsch, Русский veya sistem dili.
+- Pencere boyutu ve konumu hatırlanır.
 - **Günlük:** Arama, kopyalama, dosyaya indirme ve temizleme.
 - **Kısayollar:** `Ctrl+Enter` bağlan/kes, `Ctrl+K` komut paleti, `Alt+1…4` sayfa değiştir, `?` kısayol yardımı.
 - Pencere kapatıldığında (arka plan modu kapalıysa) motor ve DNS ayarları anında geri yüklenerek süreç tamamen sonlanır.
@@ -112,7 +117,7 @@ Sürüm yükseltmek için `Cargo.toml` içindeki `version` alanını değiştiri
 | `src/update.rs` | GitHub Releases üzerinden güncelleme denetimi |
 | `src/win.rs` | Windows API çağrıları (yükseltme, süreç işi, pencere) |
 | `ui.html` | Arayüz (tek dosya HTML/CSS/JS) |
-| `lang/` | Arayüz çevirileri (`tr` gömülü, `en`/`de` JSON) |
+| `lang/` | Arayüz çevirileri (`tr` gömülü, `en`/`de`/`ru` JSON) |
 | `setup.iss` | Inno Setup kurulum betiği |
 
 ## SSS
